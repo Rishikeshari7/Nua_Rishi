@@ -1,0 +1,53 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.root {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+  overflow: hidden;
+  width: fit-content;
+}
+
+.btn {
+  @include button-reset;
+  width: 40px;
+  height: 44px;
+  font-size: $fs-lg;
+  background: $color-bg;
+  transition: background-color $dur-fast $ease-out;
+
+  &:hover:not(:disabled) {
+    background: $color-surface;
+  }
+
+  &:disabled {
+    color: $color-disabled-text;
+    cursor: not-allowed;
+  }
+}
+
+.input {
+  width: 56px;
+  border: none;
+  border-left: 1px solid $color-border;
+  border-right: 1px solid $color-border;
+  text-align: center;
+  font-size: $fs-base;
+  font-weight: $fw-medium;
+  background: $color-bg;
+  // Hide native number spinners.
+  appearance: textfield;
+  -moz-appearance: textfield;
+
+  &::-webkit-outer-spin-button,
+  &::-webkit-inner-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+
+  &:disabled {
+    color: $color-disabled-text;
+  }
+}

@@ -1,0 +1,24 @@
+@use '../../styles/tokens' as *;
+
+.root {
+  display: flex;
+  align-items: baseline;
+  gap: $sp-3;
+}
+
+.current {
+  font-size: $fs-xl;
+  font-weight: $fw-semibold;
+}
+
+.sale {
+  font-size: $fs-xl;
+  font-weight: $fw-semibold;
+  color: $color-sale;
+}
+
+.original {
+  font-size: $fs-md;
+  color: $color-text-muted;
+  text-decoration: line-through;
+}

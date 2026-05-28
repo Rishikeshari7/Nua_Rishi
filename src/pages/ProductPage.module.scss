@@ -1,0 +1,108 @@
+@use '../styles/tokens' as *;
+@use '../styles/mixins' as *;
+
+.root {
+  max-width: $max-content;
+  margin: 0 auto;
+  padding: $sp-6 $gutter $sp-16;
+
+  @include mobile {
+    padding: $sp-4 $sp-4 $sp-12;
+  }
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-2;
+  font-size: $fs-sm;
+  color: $color-text-muted;
+  margin-bottom: $sp-6;
+
+  a {
+    color: $color-text-muted;
+    text-decoration: none;
+    &:hover { color: $color-text; }
+  }
+
+  [aria-current='page'] {
+    color: $color-text;
+    font-weight: $fw-medium;
+  }
+
+  @include mobile {
+    font-size: $fs-xs;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 55% 1fr;
+  gap: $sp-10;
+  align-items: start;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: $sp-6;
+  }
+}
+
+.gallery {
+  position: sticky;
+  top: 80px;
+
+  @include mobile {
+    position: static;
+  }
+}
+
+.info {
+  // Container only — InfoPanel handles its own gap.
+}
+
+// ---------- Loading skeleton ----------
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+.skeleton {
+  aspect-ratio: 1 / 1;
+  background: $color-surface;
+  border-radius: $radius-md;
+  animation: pulse 1.4s $ease-out infinite;
+}
+
+.skelLine {
+  height: 16px;
+  background: $color-surface;
+  border-radius: $radius-sm;
+  margin-bottom: $sp-3;
+  animation: pulse 1.4s $ease-out infinite;
+}
+
+.skelShort { width: 30%; }
+.skelMedium { width: 50%; height: 24px; }
+.skelTall { width: 80%; height: 36px; }
+
+// ---------- Error ----------
+
+.error {
+  padding: $sp-12 0;
+  text-align: center;
+  color: $color-text-muted;
+
+  h2 { color: $color-text; }
+
+  button {
+    margin-top: $sp-4;
+    padding: $sp-3 $sp-6;
+    border: 1px solid $color-border-strong;
+    background: $color-bg;
+    border-radius: $radius-sm;
+    cursor: pointer;
+
+    &:hover { background: $color-surface; }
+  }
+}

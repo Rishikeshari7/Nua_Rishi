@@ -1,0 +1,213 @@
+@use '../styles/tokens' as *;
+@use '../styles/mixins' as *;
+
+.root {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: $sp-12 $gutter $sp-16;
+
+  @include mobile {
+    padding: $sp-6 $sp-4 $sp-12;
+  }
+}
+
+// ---------- Hero ----------
+
+.hero {
+  text-align: center;
+  padding: $sp-8 0 $sp-10;
+  border-bottom: 1px solid $color-border;
+  margin-bottom: $sp-8;
+
+  @include mobile {
+    padding: $sp-4 0 $sp-6;
+    margin-bottom: $sp-6;
+  }
+}
+
+.checkmark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto $sp-5;
+  border-radius: 50%;
+  background: $color-accent;
+  color: white;
+  font-size: 2rem;
+  line-height: 1;
+  // Subtle pop-in.
+  animation: pop $dur-base $ease-out;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.eyebrow {
+  margin: 0 0 $sp-2;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: $fs-xs;
+  font-weight: $fw-semibold;
+  color: $color-accent;
+}
+
+.title {
+  font-family: $font-display;
+  font-size: $fs-2xl;
+  font-weight: $fw-semibold;
+  letter-spacing: -0.01em;
+  margin: 0 0 $sp-3;
+  line-height: 1.15;
+
+  @include mobile { font-size: $fs-xl; }
+}
+
+.body {
+  margin: 0 auto $sp-4;
+  max-width: 48ch;
+  color: $color-text-muted;
+  font-size: $fs-base;
+  line-height: 1.6;
+}
+
+.orderNumber {
+  margin: 0;
+  font-size: $fs-sm;
+  color: $color-text-muted;
+
+  strong {
+    color: $color-text;
+    font-weight: $fw-semibold;
+    letter-spacing: 0.04em;
+  }
+}
+
+// ---------- Summary ----------
+
+.summary {
+  background: $color-surface;
+  border-radius: $radius-md;
+  padding: $sp-6;
+}
+
+.summaryTitle {
+  font-size: $fs-md;
+  font-weight: $fw-semibold;
+  margin: 0 0 $sp-5;
+}
+
+.lines {
+  list-style: none;
+  margin: 0 0 $sp-5;
+  padding: 0;
+  border-top: 1px solid $color-border;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: $sp-4;
+  padding: $sp-4 0;
+  border-bottom: 1px solid $color-border;
+  align-items: center;
+}
+
+.lineImage {
+  width: 56px;
+  height: 56px;
+  background: $color-bg;
+  border-radius: $radius-sm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  img {
+    max-width: 80%;
+    max-height: 80%;
+    object-fit: contain;
+  }
+}
+
+.lineBody {
+  min-width: 0;
+}
+
+.lineTitle {
+  margin: 0 0 2px;
+  font-size: $fs-sm;
+  font-weight: $fw-medium;
+  // One-line clamp on these long FSA titles, so the summary stays compact.
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lineMeta {
+  margin: 0;
+  font-size: $fs-xs;
+  color: $color-text-muted;
+}
+
+.linePrice {
+  font-size: $fs-sm;
+  font-weight: $fw-semibold;
+}
+
+.totals {
+  margin: 0;
+  padding: 0;
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    padding: $sp-2 0;
+    font-size: $fs-sm;
+  }
+
+  dt, dd { margin: 0; }
+  dt { color: $color-text-muted; }
+  dd { font-weight: $fw-medium; }
+}
+
+.totalRow {
+  border-top: 1px solid $color-border;
+  margin-top: $sp-2;
+  padding-top: $sp-4 !important;
+
+  dt, dd {
+    font-weight: $fw-semibold;
+    color: $color-text;
+    font-size: $fs-md;
+  }
+}
+
+.free {
+  color: $color-accent;
+  font-weight: $fw-semibold;
+}
+
+// ---------- Actions ----------
+
+.actions {
+  margin-top: $sp-8;
+  text-align: center;
+}
+
+.cta {
+  display: inline-block;
+  padding: $sp-3 $sp-8;
+  background: $color-border-strong;
+  color: white;
+  text-decoration: none;
+  border-radius: $radius-sm;
+  font-weight: $fw-semibold;
+  font-size: $fs-sm;
+  transition: background-color $dur-base $ease-out;
+
+  &:hover { background: $color-accent; }
+}

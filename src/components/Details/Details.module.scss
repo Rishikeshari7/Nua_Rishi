@@ -1,0 +1,173 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.root {
+  margin-top: $sp-12;
+
+  @include mobile {
+    margin-top: $sp-8;
+  }
+}
+
+// ---------- Tabs ----------
+
+.tabBar {
+  display: flex;
+  gap: $sp-6;
+  border-bottom: 1px solid $color-border;
+}
+
+.tab {
+  @include button-reset;
+  padding: $sp-3 0;
+  font-size: $fs-base;
+  font-weight: $fw-medium;
+  color: $color-text-muted;
+  position: relative;
+  transition: color $dur-fast $ease-out;
+
+  &:hover { color: $color-text; }
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: $color-border-strong;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform $dur-base $ease-out;
+  }
+}
+
+.tabActive {
+  color: $color-text;
+  &::after { transform: scaleX(1); }
+}
+
+.panel {
+  padding: $sp-6 0;
+}
+
+// ---------- Accordion ----------
+
+.accItem {
+  border-bottom: 1px solid $color-border;
+}
+
+.accHeader {
+  @include button-reset;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $sp-4 0;
+  font-size: $fs-base;
+  font-weight: $fw-medium;
+}
+
+.accIcon {
+  font-size: $fs-lg;
+  line-height: 1;
+  transition: transform $dur-base $ease-out;
+}
+
+.accIconOpen {
+  transform: rotate(45deg);
+}
+
+.accPanel {
+  padding: 0 0 $sp-4;
+}
+
+// ---------- Content ----------
+
+.body {
+  margin: 0;
+  font-size: $fs-base;
+  color: $color-text;
+  line-height: 1.6;
+}
+
+.specs {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: $fs-sm;
+
+  tr {
+    border-bottom: 1px solid $color-border;
+  }
+
+  th, td {
+    text-align: left;
+    padding: $sp-3 0;
+    vertical-align: top;
+  }
+
+  th {
+    color: $color-text-muted;
+    font-weight: $fw-medium;
+    width: 40%;
+    padding-right: $sp-4;
+  }
+
+  tr:last-child {
+    border-bottom: none;
+  }
+}
+
+.reviewList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $sp-5;
+}
+
+.review {
+  padding: $sp-5;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  background: $color-surface;
+}
+
+.reviewHeader {
+  display: flex;
+  align-items: center;
+  gap: $sp-3;
+  flex-wrap: wrap;
+  margin-bottom: $sp-2;
+}
+
+.reviewStars {
+  color: #c89a2a;
+  letter-spacing: 1px;
+  font-size: $fs-sm;
+}
+
+.reviewAuthor {
+  font-weight: $fw-medium;
+  font-size: $fs-sm;
+}
+
+.reviewDate {
+  font-size: $fs-xs;
+  color: $color-text-subtle;
+  margin-left: auto;
+}
+
+.reviewTitle {
+  font-size: $fs-base;
+  font-weight: $fw-semibold;
+  margin: 0 0 $sp-2;
+}
+
+.reviewBody {
+  margin: 0;
+  font-size: $fs-sm;
+  line-height: 1.6;
+  color: $color-text-muted;
+}

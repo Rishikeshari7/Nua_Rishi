@@ -1,0 +1,112 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-6;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-2;
+}
+
+.brand {
+  font-size: $fs-sm;
+  font-weight: $fw-medium;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $color-text-muted;
+}
+
+.title {
+  font-family: $font-display;
+  font-size: $fs-2xl;
+  font-weight: $fw-semibold;
+  line-height: 1.2;
+  margin: 0;
+
+  @include mobile {
+    font-size: $fs-xl;
+  }
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: $sp-2;
+  font-size: $fs-sm;
+  color: $color-text-muted;
+
+  // Star glyphs.
+  & > span:first-child {
+    color: #c89a2a;
+    letter-spacing: 1px;
+  }
+}
+
+.ratingCount {
+  color: $color-text-muted;
+}
+
+.qtyRow {
+  display: flex;
+  align-items: center;
+  gap: $sp-4;
+  flex-wrap: wrap;
+}
+
+.qtyLabel {
+  font-size: $fs-sm;
+  font-weight: $fw-medium;
+}
+
+.qtyHint {
+  font-size: $fs-sm;
+  color: $color-danger;
+}
+
+.cta {
+  @include button-reset;
+  width: 100%;
+  min-height: 52px;
+  border-radius: $radius-sm;
+  background: $color-border-strong;
+  color: white;
+  font-size: $fs-base;
+  font-weight: $fw-semibold;
+  letter-spacing: 0.02em;
+  transition: background-color $dur-base $ease-out, transform $dur-fast $ease-out;
+
+  &:hover:not(:disabled) {
+    background: $color-accent;
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+}
+
+.ctaDisabled {
+  background: $color-disabled-bg;
+  color: $color-disabled-text;
+  cursor: not-allowed;
+}
+
+.ctaAdded {
+  background: $color-accent;
+
+  &:hover {
+    background: $color-accent-hover;
+  }
+}
+
+.delivery {
+  margin: 0;
+  font-size: $fs-sm;
+  color: $color-text-muted;
+  padding-left: $sp-3;
+  border-left: 2px solid $color-border;
+}

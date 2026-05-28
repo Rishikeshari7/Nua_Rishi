@@ -1,0 +1,129 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+// ---------- Desktop ----------
+
+.desktop {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-4;
+}
+
+.frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: $color-surface;
+  border-radius: $radius-md;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.mainImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: $sp-8;
+}
+
+.zoomLayer {
+  position: absolute;
+  inset: 0;
+  background-size: 220%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  // Subtle fade in so the zoom does not feel abrupt.
+  animation: zoomFade $dur-fast $ease-out;
+}
+
+@keyframes zoomFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $sp-3;
+}
+
+.thumb {
+  @include button-reset;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  transition: border-color $dur-fast $ease-out;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: $sp-3;
+  }
+
+  &:hover {
+    border-color: $color-text-muted;
+  }
+}
+
+.thumbActive {
+  border-color: $color-border-strong;
+  border-width: 2px;
+}
+
+// ---------- Mobile ----------
+
+.mobile {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-3;
+}
+
+.scroller {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  border-radius: $radius-md;
+  background: $color-surface;
+
+  &::-webkit-scrollbar { display: none; }
+}
+
+.slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    max-width: 80%;
+    max-height: 80%;
+    object-fit: contain;
+  }
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: $sp-2;
+}
+
+.dot {
+  @include button-reset;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: $color-border;
+  transition: background-color $dur-fast $ease-out, transform $dur-fast $ease-out;
+}
+
+.dotActive {
+  background: $color-border-strong;
+  transform: scale(1.2);
+}

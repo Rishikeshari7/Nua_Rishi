@@ -1,0 +1,73 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.root {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.legend {
+  font-size: $fs-sm;
+  font-weight: $fw-medium;
+  margin-bottom: $sp-3;
+  padding: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: $sp-2;
+}
+
+.size {
+  @include button-reset;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 56px;
+  padding: $sp-2 $sp-3;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+  background: $color-bg;
+  transition: border-color $dur-fast $ease-out, background-color $dur-fast $ease-out;
+
+  &:hover:not(:disabled) {
+    border-color: $color-border-strong;
+  }
+}
+
+.label {
+  font-size: $fs-sm;
+  font-weight: $fw-medium;
+}
+
+.note {
+  font-size: 0.6875rem;
+  color: $color-text-muted;
+  letter-spacing: 0.02em;
+}
+
+.active {
+  border-color: $color-border-strong;
+  border-width: 2px;
+  padding: calc($sp-2 - 1px) calc($sp-3 - 1px);
+}
+
+.available {
+  // Default state — no override.
+}
+
+.low {
+  .note { color: $color-danger; }
+}
+
+.sold-out {
+  background: $color-disabled-bg;
+  color: $color-disabled-text;
+  cursor: not-allowed;
+
+  .label { text-decoration: line-through; }
+}

@@ -1,0 +1,99 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.root {
+  border-bottom: 1px solid $color-border;
+  background: $color-bg;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.inner {
+  max-width: $max-content;
+  margin: 0 auto;
+  padding: $sp-4 $gutter;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: $sp-4;
+
+  @include mobile {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+.brand {
+  font-family: $font-display;
+  font-weight: $fw-bold;
+  font-size: $fs-md;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-2;
+}
+
+.mark {
+  color: $color-accent;
+  font-size: $fs-lg;
+}
+
+.nav {
+  display: flex;
+  gap: $sp-6;
+  justify-content: center;
+
+  a {
+    text-decoration: none;
+    font-size: $fs-sm;
+    color: $color-text-muted;
+    transition: color $dur-fast $ease-out;
+
+    &:hover { color: $color-text; }
+  }
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.cartBadge {
+  justify-self: end;
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $color-surface;
+  text-decoration: none;
+  color: inherit;
+  transition: background-color $dur-fast $ease-out;
+
+  &:hover {
+    background: $color-border;
+  }
+}
+
+.cartIcon {
+  font-size: $fs-md;
+}
+
+.cartCount {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: $radius-pill;
+  background: $color-accent;
+  color: white;
+  font-size: 0.6875rem;
+  font-weight: $fw-bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
