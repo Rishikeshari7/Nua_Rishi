@@ -3,6 +3,19 @@
 A product detail page for a premium outdoor gear store, built as a take-home
 for a frontend developer role. React 19 + TypeScript + Vite + Sass modules.
 
+**Live site:** https://nua-rishi.vercel.app
+
+## Lighthouse
+
+Run against the deployed home page on desktop (Chrome DevTools, mobile
+emulation off, no throttling). Screenshot in [`lighthouse-score/lighthouse.png`](./lighthouse-score/lighthouse.png).
+
+| Performance | Accessibility | Best Practices | SEO |
+| --- | --- | --- | --- |
+| 90 | 100 | 81 | 91 |
+
+![Lighthouse scores](./lighthouse-score/lighthouse.png)
+
 The PDP renders a single product fetched from the Fake Store API, with
 colour swatches, size buttons (available / low stock / sold out), a
 stock-capped quantity picker, an Add to Cart flow persisted to `localStorage`,
@@ -94,7 +107,6 @@ architectural call I had to make.
 
 - Single product per page; no PLP, cart page, or checkout — out of scope.
 - No tests yet (bonus skipped to keep the core polished within the time box).
-- No Lighthouse run captured to `docs/` — would add for a real submission.
 - One image per product means the "gallery" is currently four identical
   thumbnails. The variant overlay is structured to drop in a real image set
   per product as soon as one is available.
